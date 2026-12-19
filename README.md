@@ -18,9 +18,6 @@ LiberiaDPI, internet sağlayıcıların bazı sitelere uyguladığı **DPI taban
 - Arka plan seçeneği (Basic, Akıcı, Düz): Ayarlar sayfasından değişir
 - 11 dil (varsayılan English, Ayarlar'dan değiştirilir): Türkçe, English, 中文, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, اردو
 
-## Disk alanı (derleme kalıntıları)
-`kur.bat` ile kendi derlediğinde Python 3.13 ve PyInstaller `%TEMP%\liberia_build` klasörüne birkaç GB'lık geçici dosya bırakabiliyordu; bu sürüm artık derleme bitince o klasörü kendisi siliyor. Daha önceki bir sürümle derlediysen (ya da başka bir Windows hesabında çalıştırdıysan), `%TEMP%` adresine (Çalıştır'a yaz) gidip `liberia_build` klasörünü elle silebilirsin; uygulamanın kendisine dokunmaz.
-
 ## Kurulum
 **Hazır sürüm:** [Releases](../../releases) sayfasından `LiberiaDPI.exe` dosyasını indir ve çalıştır (yönetici izni ister).
 
@@ -31,7 +28,6 @@ Bilgisayarında yalnızca kendi cihazına (127.0.0.1) dinleyen bir proxy açar. 
 
 ## ⚠️ Uyarılar
 - Bu araç **kendi bağlantını** yönetmek içindir. Kullanımın hukuki sorumluluğu sana aittir; bulunduğun yerin yasalarına uy.
-- Paket sürücüsü, bazı **oyun hile koruma yazılımlarıyla** (FACEIT, Vanguard vb.) çakışabilir. Oyundan önce uygulamayı kapat.
 - Her engel her yöntemle aşılamayabilir. Garanti verilmez.
 - Yazılım "olduğu gibi" sunulur (MIT lisansı).
 
@@ -39,9 +35,6 @@ Bilgisayarında yalnızca kendi cihazına (127.0.0.1) dinleyen bir proxy açar. 
 - Uygulama **imzasız** olduğu için Windows "bilinmeyen yayıncı" (SmartScreen) uyarısı gösterebilir. **Ek bilgi → Yine de çalıştır** ile devam edilir.
 - Paket sürücüsü kullandığı için bazı antivirüsler **yanlış alarm** verebilir. Şüphen varsa dosyayı virustotal.com'a yükle ve kaynak kodu kendin derle (`kur.bat`).
 - İndirdiğin dosyanın bozulmadığını doğrulamak için PowerShell'de `Get-FileHash LiberiaDPI.exe -Algorithm SHA256` çalıştır ve çıkan değeri Releases'taki `LiberiaDPI.exe.sha256` dosyasıyla karşılaştır.
-
-## ❤ Bağış
-LiberiaDPI tamamen ücretsizdir. Beğendiysen geliştirilmesine destek olabilirsin: uygulamadaki **Bağış** sayfasına bak ya da bu sayfanın üstündeki **Sponsor** düğmesini kullan. Bağış bağlantılarını `app/donate.json` dosyasına yazarak kendi sürümünde gösterebilirsin.
 
 ## Katkı
 Hata bildirimi ve çeviri düzeltmeleri çok değerli. Ayrıntılar: [CONTRIBUTING.md](CONTRIBUTING.md). Güvenlik açığı için: [SECURITY.md](SECURITY.md). Çeviriler `app/liberia_dpi.pyw` içindeki `RAW` tablosunda.
@@ -60,8 +53,7 @@ LiberiaDPI is a free, open-source Windows app that helps you get around **DPI-ba
 
 **Privacy:** no account, no telemetry, nothing is sent anywhere. DNS queries go only to the provider you choose.
 
-**Warnings:** you are responsible for complying with your local laws. The packet driver may conflict with some game anti-cheat software, so close the app before playing. No guarantee that every block can be bypassed. Provided "as is" under the MIT license.
+**Warnings:** you are responsible for complying with your local laws. No guarantee that every block can be bypassed. Provided "as is" under the MIT license.
 
 **Windows warnings:** the exe is unsigned, so SmartScreen may warn you (More info → Run anyway) and some antivirus tools may raise false alarms. Verify the download with `Get-FileHash LiberiaDPI.exe -Algorithm SHA256` against the `.sha256` file in Releases, or build it yourself with `kur.bat`.
 
-**Donate:** the project is free. If you like it, see the **Donate** page in the app or the Sponsor button on this repository.
