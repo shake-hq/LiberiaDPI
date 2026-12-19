@@ -1,0 +1,5 @@
+pydivert
+pillow
+pystray
+psutil
+pywebview

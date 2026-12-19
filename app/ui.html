@@ -1,0 +1,253 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>LiberiaDPI</title>
+<meta name="theme-color" content="#0B132B"><link rel="icon" href="%%LOGO%%">
+<style>
+:root{--mid:#0B132B;--blue:#2563EB;--cyan:#22D3EE;--teal:#14B8A6;--white:#F5F8FC;--gray:#8A96AB;--glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.09);--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--mid);color:var(--white);font:15px/1.45 "SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);animation:drift 24s ease-in-out infinite alternate}
+.b1{width:600px;height:600px;background:var(--blue);left:-140px;top:-160px;opacity:.55;animation-duration:16s}
+.b2{width:480px;height:480px;background:var(--cyan);right:-160px;top:28%;opacity:.22;animation-duration:20s}
+.b3{width:440px;height:440px;background:var(--teal);left:38%;bottom:-240px;opacity:.22;animation-duration:24s}
+@keyframes drift{to{transform:translate(110px,70px) scale(1.18)}}
+.app{position:relative;display:grid;grid-template-columns:250px 1fr;height:100%}
+aside{background:rgba(8,14,34,.55);backdrop-filter:blur(30px) saturate(1.5);border-inline-end:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 20px;font-weight:700;letter-spacing:.6px;font-size:17px}
+.brand img{width:40px;filter:drop-shadow(0 0 12px rgba(34,211,238,.55))}
+.brand b{color:var(--cyan)}.brand i{color:#5B8CFF;font-style:normal}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:13px;cursor:pointer;color:#B7C2D6;transition:.4s var(--ease);font-weight:500}
+.nav svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:.4s var(--spring)}
+.nav:hover{background:rgba(255,255,255,.07);color:#fff;transform:translateX(4px)}
+.nav:hover svg{transform:scale(1.18) rotate(-4deg)}
+.nav.on{background:linear-gradient(135deg,rgba(37,99,235,.6),rgba(34,211,238,.25));color:#fff;box-shadow:0 8px 26px rgba(37,99,235,.35),inset 0 0 0 1px rgba(255,255,255,.14)}
+.sp{flex:1}
+main{padding:34px 42px;overflow:auto;scroll-behavior:smooth}
+main::-webkit-scrollbar{width:8px}main::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:8px}
+.pg>*{animation:in .75s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(8px)}}
+h1{font-size:30px;font-weight:700;letter-spacing:-.5px}
+.sub{color:var(--gray);margin:2px 0 22px}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:2.5px;margin-top:4px}
+.hero{text-align:center}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px 20px;backdrop-filter:blur(20px);transition:.45s var(--ease);margin-bottom:10px}
+.card:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.35);box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.row small{display:block;color:var(--gray);font-size:12.5px}
+.btn{padding:12px 26px;border-radius:14px;border:0;color:#fff;font:600 15px inherit;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,var(--blue),#4F8CFF);box-shadow:0 10px 30px rgba(37,99,235,.4);transition:.4s var(--spring)}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 40px rgba(37,99,235,.55)}
+.btn:active{transform:scale(.94)}
+.btn.ghost{background:var(--glass);box-shadow:none;border:1px solid var(--line)}
+.btn.teal{background:linear-gradient(135deg,var(--teal),var(--cyan));color:#06202a}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.center{text-align:center;margin:12px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.stat{text-align:center}.stat small{color:var(--gray);font-size:12px}.stat b{display:block;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.orb{position:relative;width:270px;height:270px;margin:8px auto 0;cursor:pointer;transition:transform .55s var(--spring)}
+.orb:hover{transform:scale(1.04)}.orb:active{transform:scale(.93)}
+.glow{position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.35),transparent 66%);opacity:.5;transition:.9s var(--ease);animation:breathe 4.5s ease-in-out infinite}
+.on .glow{background:radial-gradient(circle,rgba(34,211,238,.6),rgba(37,99,235,.28) 46%,transparent 70%);opacity:1}
+.ring{position:absolute;inset:30px;border-radius:50%;padding:4px;background:conic-gradient(#2563EB,#22D3EE,#14B8A6,#2563EB);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 7s linear infinite;opacity:.3;filter:grayscale(1);transition:.9s var(--ease)}
+.on .ring{opacity:1;filter:none;animation-duration:2.6s}
+.disc{position:absolute;inset:42px;border-radius:50%;background:radial-gradient(circle at 30% 22%,#1D2D5C,#0B132B 72%);box-shadow:inset 0 2px 22px rgba(255,255,255,.09),0 24px 54px rgba(0,0,0,.5);display:grid;place-items:center}
+.disc img{width:104px;filter:grayscale(1) brightness(.7);transition:.9s var(--ease);animation:float 5s ease-in-out infinite}
+.on .disc img{filter:drop-shadow(0 0 18px rgba(34,211,238,.75))}
+.w{position:absolute;inset:42px;border-radius:50%;border:2px solid rgba(34,211,238,.65);opacity:0}
+.on .w{animation:wave 3.2s ease-out infinite}.on .w2{animation-delay:1.05s}.on .w3{animation-delay:2.1s}
+@keyframes wave{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{50%{transform:scale(1.09)}}@keyframes float{50%{transform:translateY(-7px)}}
+.status{text-align:center;margin:6px 0 10px}.status h2{font-size:24px;transition:.5s var(--ease)}.status p{color:var(--gray)}
+.on-t{color:var(--cyan)}
+.sw{width:54px;height:32px;border-radius:16px;background:#2A3552;position:relative;cursor:pointer;transition:.45s var(--ease);flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:.5s var(--spring)}
+.sw.on{background:linear-gradient(135deg,var(--teal),var(--cyan))}.sw.on::after{transform:translateX(22px)}
+.opt{cursor:pointer}.opt.sel{background:linear-gradient(135deg,rgba(37,99,235,.55),rgba(34,211,238,.25));border-color:rgba(34,211,238,.5)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:9px 16px;border-radius:12px;background:var(--glass);border:1px solid var(--line);cursor:pointer;transition:.4s var(--spring)}
+.chip:hover{transform:translateY(-3px)}.chip.sel{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border-color:transparent}
+input[type=text]{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:inherit;outline:0;transition:.4s var(--ease);user-select:text}
+input[type=text]:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.18)}
+.bar{height:7px;border-radius:7px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width 1.2s var(--ease)}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--cyan);animation:spin .8s linear infinite;display:inline-block;vertical-align:middle;margin-inline-end:10px}
+.pill{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;background:rgba(20,184,166,.2);color:var(--teal)}
+pre{font:12.5px/1.6 Consolas,monospace;color:#CBD5E1;white-space:pre-wrap;user-select:text;max-height:62vh;overflow:auto}
+.toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,60px);opacity:0;padding:13px 24px;border-radius:30px;background:rgba(20,30,60,.85);backdrop-filter:blur(20px);border:1px solid var(--line);transition:.55s var(--spring);z-index:9}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.ov{position:fixed;inset:0;background:rgba(5,9,24,.62);backdrop-filter:blur(10px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.4s var(--ease);z-index:8}
+.ov.show{opacity:1;pointer-events:auto}
+.sheet{width:min(460px,90vw);background:rgba(18,28,58,.95);border:1px solid var(--line);border-radius:26px;padding:26px;transform:translateY(60px) scale(.92);transition:.6s var(--spring)}
+.ov.show .sheet{transform:none}.sheet h3{font-size:20px;margin-bottom:8px;color:#FBBF24}
+#diag{white-space:pre-line}.rtl-fix{direction:ltr;display:inline-block}
+canvas{width:100%;height:90px;display:block;margin-top:8px}
+
+#fx{position:fixed;inset:0;pointer-events:none;z-index:0}
+.bg{transform:translate(calc(var(--px,0)*-22px),calc(var(--py,0)*-22px));transition:transform .8s var(--ease)}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.14),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::before{opacity:1}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);transition:.8s var(--ease)}
+.btn:hover::after{left:140%}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(5);opacity:0}}
+#navwrap{position:relative;display:flex;flex-direction:column;gap:4px}
+.pill{position:absolute;left:0;right:0;top:0;border-radius:14px;background:linear-gradient(135deg,rgba(37,99,235,.55),rgba(34,211,238,.22));box-shadow:0 8px 26px rgba(37,99,235,.3),inset 0 0 0 1px rgba(255,255,255,.14);transition:transform .6s var(--spring),height .4s var(--ease)}
+.nav{position:relative;z-index:1}.nav.on,.nav.on:hover{background:none;box-shadow:none}
+.ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.06);transition:.45s var(--spring);flex:none}
+.nav:hover .ic{transform:scale(1.12) rotate(-6deg);background:rgba(34,211,238,.14)}
+.nav.on .ic{background:linear-gradient(135deg,#2563EB,#22D3EE);box-shadow:0 6px 18px rgba(34,211,238,.45)}
+.nav .ic svg{width:19px;height:19px;stroke:url(#ig);fill:rgba(34,211,238,.1);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav.on .ic svg{stroke:#fff;fill:rgba(255,255,255,.2)}
+.nav:hover .ic path{stroke-dasharray:1;animation:draw 1s var(--ease)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.dash{position:absolute;inset:18px;border-radius:50%;border:1.5px dashed rgba(34,211,238,.35);animation:spin 20s linear infinite reverse;opacity:.4;transition:.8s}
+.on .dash{opacity:1}
+.orbit{position:absolute;inset:6px;animation:spin 4.5s linear infinite;opacity:0;transition:.8s}.on .orbit{opacity:1}
+.orbit i{position:absolute;top:-4px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px 4px var(--cyan)}
+.flash{position:absolute;inset:42px;border-radius:50%;border:3px solid #fff;opacity:0}
+.burst .flash{animation:fl .9s ease-out}@keyframes fl{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+.pg.fromR>*{animation-name:inR}.pg.fromL>*{animation-name:inL}
+@keyframes inR{from{opacity:0;transform:translateX(46px) scale(.98);filter:blur(8px)}}
+@keyframes inL{from{opacity:0;transform:translateX(-46px) scale(.98);filter:blur(8px)}}
+.sk{height:13px;border-radius:7px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.16),rgba(255,255,255,.05));background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.sw.on{box-shadow:0 0 20px rgba(34,211,238,.55)}.chip.sel{box-shadow:0 8px 24px rgba(34,211,238,.35)}
+.h3{margin:22px 0 10px;font-size:17px}
+
+.aur{position:absolute;inset:-35%;background:conic-gradient(from 0deg,transparent,rgba(37,99,235,.32),transparent 28%,rgba(34,211,238,.22),transparent 58%,rgba(20,184,166,.2),transparent 85%);filter:blur(70px);animation:spin 80s linear infinite;will-change:transform}
+.blob{will-change:transform}.paused *{animation-play-state:paused!important}
+.heart{width:110px;height:110px;margin:0 auto;position:relative}
+.heart svg{width:100%;height:100%;fill:#FF2D55;filter:drop-shadow(0 0 22px rgba(255,45,85,.8));animation:beat 1.3s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1)}42%{transform:scale(1.12)}}
+.heart i{position:absolute;inset:8px;border-radius:50%;border:2px solid rgba(255,45,85,.75);opacity:0;animation:wave 2.2s ease-out infinite}.heart i:nth-child(2){animation-delay:.7s}.heart i:nth-child(3){animation-delay:1.4s}
+.dcard{border-radius:26px;padding:28px;text-align:center;background:linear-gradient(135deg,rgba(255,45,85,.3),rgba(120,10,40,.38));border:1px solid rgba(255,90,120,.55);position:relative;overflow:hidden;animation:dglow 2.4s ease-in-out infinite}
+@keyframes dglow{50%{box-shadow:0 0 46px rgba(255,45,85,.5)}}
+.dcard::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:sweep 3.4s ease-in-out infinite}
+@keyframes sweep{to{left:160%}}
+.btn.red{background:linear-gradient(135deg,#FF2D55,#FF6B35);box-shadow:0 10px 30px rgba(255,45,85,.5);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 14px 44px rgba(255,45,85,.75)}}
+.nav.donate .ic,.nav.donate.on .ic{background:linear-gradient(135deg,#FF2D55,#FF6B35);box-shadow:0 6px 18px rgba(255,45,85,.5);animation:pulse 1.8s ease-in-out infinite}
+.nav.donate .ic svg{stroke:#fff;fill:rgba(255,255,255,.3)}
+.dot-r{margin-inline-start:auto;width:9px;height:9px;border-radius:50%;background:#FF2D55;animation:ping 1.6s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,45,85,.85)}70%,100%{box-shadow:0 0 0 12px rgba(255,45,85,0)}}
+body.tm{background:#0B132B}.tray{display:flex;flex-direction:column;gap:10px;height:100vh;padding:16px;background:linear-gradient(160deg,#10204A,#0B132B);border:1px solid rgba(255,255,255,.14);animation:pop .45s var(--spring)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}}
+.th{display:flex;align-items:center;gap:12px;padding:2px 4px 8px}.th img{width:38px;filter:drop-shadow(0 0 10px rgba(34,211,238,.5))}.th b{letter-spacing:.5px;color:#22D3EE}.th small{display:block;font-size:12px}
+.tray .btn{width:100%}.btn.quit{background:rgba(255,45,85,.16);border:1px solid rgba(255,45,85,.5);box-shadow:none;color:#FF8FA3}
+.pg>.dcard{animation-name:in,dglow;animation-duration:.75s,2.4s;animation-timing-function:var(--ease),ease-in-out;animation-iteration-count:1,infinite;animation-fill-mode:both,none}
+.pg.fromR>.dcard{animation-name:inR,dglow}.pg.fromL>.dcard{animation-name:inL,dglow}
+.bg-basic .blob,.bg-basic .aur{animation:none}.bg-basic .aur{display:none}.bg-basic .b1{opacity:.4}.bg-basic .b2{opacity:.16}.bg-basic .b3{opacity:.16}
+.bg-flat .bg{display:none}body.bg-flat{background:#0B132B}
+@keyframes fl1{0%{transform:translate(0,0) scale(1)}33%{transform:translate(160px,90px) scale(1.15)}66%{transform:translate(60px,200px) scale(.92)}100%{transform:translate(0,0) scale(1)}}
+@keyframes fl2{0%{transform:translate(0,0) scale(1)}35%{transform:translate(-190px,60px) scale(1.2)}70%{transform:translate(-70px,-150px) scale(.9)}100%{transform:translate(0,0) scale(1)}}
+@keyframes fl3{0%{transform:translate(0,0) scale(1)}40%{transform:translate(150px,-120px) scale(1.12)}75%{transform:translate(-120px,-60px) scale(1.05)}100%{transform:translate(0,0) scale(1)}}
+.bg-fluid .b1{animation:fl1 26s ease-in-out infinite}.bg-fluid .b2{animation:fl2 31s ease-in-out infinite}.bg-fluid .b3{animation:fl3 36s ease-in-out infinite}
+.bg-fluid .b1{opacity:.6}.bg-fluid .b2{opacity:.3}.bg-fluid .b3{opacity:.3}
+.pal-mor{--blue:#7C3AED;--cyan:#D946EF;--teal:#9333EA}
+.pal-orman{--blue:#16A34A;--cyan:#4ADE80;--teal:#059669}
+.pal-gunbatimi{--blue:#EA580C;--cyan:#FB923C;--teal:#DC2626}
+.pal-mono{--blue:#64748B;--cyan:#94A3B8;--teal:#475569}
+.upd{position:fixed;right:24px;bottom:24px;z-index:9;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:20px;background:rgba(14,24,51,.92);backdrop-filter:blur(20px);border:1px solid rgba(34,211,238,.5);box-shadow:0 14px 44px rgba(0,0,0,.45),0 0 30px rgba(34,211,238,.25);animation:updin .7s var(--spring)}
+@keyframes updin{from{opacity:0;transform:translateY(40px) scale(.9)}}
+.upd b{display:block}.upd small{color:var(--gray)}.upd .x{cursor:pointer;color:var(--gray);padding:4px 8px;transition:.3s}.upd .x:hover{color:#fff}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient></defs></svg><div class="bg"><div class="aur"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="app"><aside><div class="brand"><img src="%%LOGO%%"><span><b>LIBERIA</b><i>DPI</i></span></div><div id="nav"></div><div class="sp"></div>
+<div class="nav" data-act="full"><span class="ic"><svg viewBox="0 0 24 24"><path pathLength="1" d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span><span data-t>Tam ekran (F11)</span></div></aside>
+<main id="main"></main></div>
+<div class="toast" id="toast"></div>
+<div class="ov" id="ov"><div class="sheet"><h3>⚠ <span data-t>Güvenilmeyen profil</span></h3><p data-t>Bunu kendin hazırlamadıysan sadece tanıdığın birinden gelmişse uygula. Özel DNS seni sahte sitelere yönlendirebilir.</p><div class="card" style="margin:14px 0"><pre id="pv"></pre></div><div class="btns"><button class="btn" data-act="okp" data-t>Uygula</button><button class="btn ghost" data-act="nop" data-t>Vazgeç</button></div></div></div>
+<input type="file" id="pf" accept=".json" hidden>
+<script>
+const NATIVE=location.search.includes('native'),TRAYMODE=location.search.includes('tray');document.addEventListener('visibilitychange',()=>document.body.classList.toggle('paused',document.hidden));const TOKEN='%%TOKEN%%',$=s=>document.querySelector(s);
+const call=(n,...a)=>fetch('/api/'+n,{method:'POST',headers:{'X-Token':TOKEN,'Content-Type':'application/json'},body:JSON.stringify(a)}).then(r=>r.json());
+let TABLE={},LANG='tr',B={},S={on:false},page='home',hd=Array(60).fill(0),pending=null,fileMode='';
+const t=s=>{if(LANG==='tr')return s;const r=TABLE[s];return r?(r[LANG]||r.en||s):s};
+const x=s=>`<span data-t>${s}</span>`;
+function tr(root){root.querySelectorAll('[data-t]').forEach(e=>{e.dataset.o??=e.textContent;e.textContent=t(e.dataset.o)})}
+function toast(m){const e=$('#toast');e.textContent='✓  '+t(m);e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
+const ICON={home:'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',center:'M22 12h-4l-3 9L9 3l-3 9H2',apps:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',privacy:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',profiles:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',dns:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20',adv:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',log:'M4 17l6-6-6-6M12 19h8',settings:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'};
+const NAV=[['home','Ana sayfa'],['center','Bağlantı merkezi'],['apps','Uygulamalar'],['privacy','Gizlilik'],['profiles','Profiller'],['dns','DNS'],['adv','Gelişmiş'],['log','Canlı log'],['settings','Ayarlar']];
+const head=(a,b)=>`<h1>${x(a)}</h1><p class="sub">${x(b)}</p>`;
+const sw=(k,a,b)=>`<div class="card row"><div><b>${x(a)}</b><small>${x(b)}</small></div><div class="sw ${B.cfg[k]?'on':''}" data-act="sw" data-arg="${k}"></div></div>`;
+const PAGES={
+home:()=>`<div class="hero"><h1>Freedom, Connected.</h1><p class="eyebrow">INTERNET WITHOUT BOUNDARIES</p></div>
+<div class="orb ${S.on?'on':''}" id="orb" data-act="toggle"><div class="glow"></div><i class="w w1"></i><i class="w w2"></i><i class="w w3"></i><div class="dash"></div><div class="orbit"><i></i></div><div class="ring"></div><i class="flash"></i><div class="disc"><img src="%%LOGO%%"></div></div>
+<div class="status"><h2 id="st"></h2><p id="st2"></p></div><div class="center"><button class="btn" data-act="discord">${x("Discord'u aç")}</button></div>
+<div class="grid3"><div class="card stat"><small>${x('Açık kalma süresi')}</small><b id="up">00:00:00</b></div><div class="card stat"><small>${x('Açılan bağlantı')}</small><b id="ok">0</b></div><div class="card stat"><small>${x('Sorun')}</small><b id="bad">0</b></div></div>
+<div class="card"><div class="row"><span class="rtl-fix">↓ <b id="dn">0.0</b> Mb/s</span><span class="rtl-fix">↑ <b id="upl">0.0</b> Mb/s</span><span>${x('Gecikme')} <b id="pg">—</b></span></div><canvas id="cv"></canvas></div>`,
+center:()=>head('Bağlantı merkezi','Analiz, sağlık testi ve sorun teşhisi.')+`<div class="card" id="diag"><span class="spin"></span></div><div class="btns"><button class="btn" data-act="scan">${x('Akıllı tara')}</button><button class="btn ghost" data-act="health">${x('Sağlık testi')}</button><button class="btn teal" data-act="rec">${x('Önerileni uygula')}</button></div><div id="out"></div>`,
+apps:()=>head('Uygulamalar','Hangi uygulamanın Liberia üzerinden açılacağını sen seç.')+B.apps.map(a=>`<div class="card row"><b>${a}</b><button class="btn" data-act="launch" data-arg="${a}">${x('Liberia ile aç')}</button></div>`).join('')+`<p class="sub" style="margin-top:18px">${x('Bu adreslerde Liberia kullanılmasın (virgülle ayır):')}</p><input type="text" id="exc" value="${B.cfg.exclude||''}"><p class="sub" style="margin-top:14px">${x("Oyunlar Windows'un proxy ayarını kullanmaz; Liberia onlara dokunmaz.")}<br>${x('Değişiklik bir sonraki bağlanışta geçerli olur.')}</p>`,
+privacy:()=>head('Gizlilik','Uygulamanın ne yaptığı, açıkça.')+'<div id="pv2"></div>',
+profiles:()=>head('Profiller','Hazır ayar paketleri. Profil sadece ayar içerir, kod çalıştırmaz.')+B.profiles.map(p=>`<div class="card row"><span><b>${x(p)}</b> <span class="pill">${x('RESMİ')}</span></span><button class="btn" data-act="prof" data-arg="${p}">${x('Uygula')}</button></div>`).join('')+`<div class="btns" style="margin-top:14px"><button class="btn ghost" data-act="impp">${x('Profil içe aktar')}</button><button class="btn ghost" data-act="expp">${x('Profilimi dışa aktar')}</button></div><p class="sub">${x('Çevrimiçi profil mağazası henüz yok; şimdilik dosyayla paylaşılıyor.')}</p><h3 class="h3">${x('Benim profillerim')}</h3><div id="mine"></div><div class="row" style="gap:10px"><input type="text" id="pname" placeholder="${t('Profil adı')}"><button class="btn" data-act="savep">${x('Kaydet')}</button></div><h3 class="h3">${x('Bu ağ için otomatik profil')}</h3><div id="netp"></div>`,
+dns:()=>head('DNS','Siteleri bulmak için kullanılan şifreli DNS sağlayıcısı.')+B.dns.map((n,i)=>`<div class="card opt ${B.cfg.dns==i?'sel':''}" data-act="dns" data-arg="${i}"><b>${n}</b></div>`).join('')+`<div class="card opt ${B.cfg.dns==-1?'sel':''}" data-act="dns" data-arg="-1"><b>${x('Özel DNS')}</b></div><p class="sub" style="margin:12px 0 6px">${x('Özel DNS: https:// ile başlayan DoH adresi (JSON) ya da DoT sunucusu (örn. 9.9.9.9)')}</p><input type="text" id="cus" value="${B.cfg.custom||''}">`,
+adv:()=>head('Gelişmiş','Bağlantı davranışı ve filtreler.')+sw('tray','Sistem tepsisinde çalış','Pencere kapanınca arka planda çalışmaya devam eder')+sw('autostart','Otomatik başlat','Bilgisayar açılınca kendiliğinden bağlanır')+sw('ads','Reklam engelleme','Bilinen reklam adreslerini filtreler')+sw('trackers','İzleyici engelleme','Takip amaçlı adreslere bağlantıyı keser'),
+log:()=>head('Canlı log','Bağlantı olayları. En yeni en altta.')+'<div class="card"><pre id="lg"></pre></div>',
+settings:()=>head('Ayarlar','Test, rapor ve ayarları taşıma.')+`<div class="btns"><button class="btn" data-act="test">${x('Bağlantıyı test et')}</button><button class="btn ghost" data-act="report">${x('Hata raporu oluştur')}</button><button class="btn ghost" data-act="exps">${x('Ayarları dışa aktar')}</button><button class="btn ghost" data-act="imps">${x('Ayarları içe aktar')}</button></div><div id="out"></div><p class="sub" style="margin-top:22px">Dil / Language</p><div class="chips">${B.langs.map(l=>`<div class="chip ${LANG==l[0]?'sel':''}" data-act="lang" data-arg="${l[0]}">${l[1]}</div>`).join('')}</div><p class="sub" style="margin-top:22px;opacity:.7">LiberiaDPI v${B.version}</p>`};
+const AFTER={
+center:async d=>{$('#diag').textContent=t((await call('diag')))},
+privacy:async d=>{const r=await call('privacy');$('#pv2').innerHTML=r.map(([a,b])=>`<div class="card row"><span style="color:var(--gray)">${a}</span><b>${b}</b></div>`).join('')},
+apps:d=>{$('#exc').oninput=e=>call('exclude',e.target.value)},
+profiles:async d=>{const r=await call('saved');$('#mine').innerHTML=Object.keys(r.mine).map(n=>`<div class="card row"><b>${n}</b><span><button class="btn" data-act="applym" data-arg="${n}">${t('Uygula')}</button> <button class="btn ghost" data-act="delp" data-arg="${n}">${t('Sil')}</button></span></div>`).join('');const all=[...B.profiles,...Object.keys(r.mine)];$('#netp').innerHTML=`<div class="card"><p class="sub" style="margin:0 0 10px">${r.ssid?'Wi-Fi: '+r.ssid:t('Ağ bulunamadı')}</p><div class="chips">${['',...all].map(n=>`<div class="chip ${(r.net[r.ssid]||'')==n?'sel':''}" data-act="netp" data-arg="${n}">${n?t(n):t('Yok')}</div>`).join('')}</div></div>`},
+dns:d=>{$('#cus').oninput=e=>call('custom',e.target.value)}};
+ICON.donate='M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z';NAV.push(['donate','Bağış']);
+PAGES.donate=()=>`<div class="dcard"><div class="heart"><i></i><i></i><i></i><svg viewBox="0 0 24 24"><path d="${ICON.donate}"/></svg></div><h1 style="margin-top:16px">${x('Projeyi destekle')}</h1><p class="sub" style="margin:6px 0 20px">${x('LiberiaDPI ücretsiz ve açık kaynaklı. Beğendiysen geliştirmeye destek olabilirsin.')}</p><div id="dl" class="btns" style="justify-content:center"></div></div><div id="dc" style="margin-top:14px"></div>`;
+AFTER.donate=async d=>{const r=await call('donate');$('#dl').innerHTML=r.links.map(([n,u])=>`<button class="btn red" data-act="link" data-arg="${u}">❤ ${n}</button>`).join('')||`<p class="sub" style="margin:0">${t('Bağış bilgileri henüz eklenmedi.')}</p>`;$('#dc').innerHTML=r.crypto.map(([c,a])=>`<div class="card row"><span><b>${c}</b><small style="user-select:text">${a}</small></span><button class="btn ghost" data-act="copy" data-arg="${a}">${t('Kopyala')}</button></div>`).join('')};
+function buildNav(){$('#nav').innerHTML='<div id="navwrap"><div class="pill"></div>'+NAV.map(([k,n])=>`<div class="nav ${k==page?'on':''} ${k==='donate'?'donate':''}" data-act="nav" data-arg="${k}"><span class="ic"><svg viewBox="0 0 24 24"><path pathLength="1" d="${ICON[k]}"/></svg></span>${x(n)}${k==='donate'?'<i class="dot-r"></i>':''}</div>`).join('')+'</div>';tr($('#nav'));tr(document.querySelector('aside'));requestAnimationFrame(movePill)}
+function movePill(){const e=document.querySelector('#nav .nav.on'),p=document.querySelector('#nav .pill');if(e&&p){p.style.height=e.offsetHeight+'px';p.style.transform=`translateY(${e.offsetTop}px)`}}
+function render(){const m=$('#main'),d=document.createElement('div');d.className='pg '+(window._dir||'');d.innerHTML=PAGES[page]();m.replaceChildren(d);[...d.children].forEach((c,i)=>c.style.animationDelay=i*65+'ms');tr(d);AFTER[page]?.(d);paint()}
+function go(p){const o=NAV.findIndex(n=>n[0]===page),n=NAV.findIndex(n=>n[0]===p);window._dir=o<0||o===n?'':(n>o?'fromR':'fromL');page=p;document.querySelectorAll('#nav .nav').forEach(e=>e.classList.toggle('on',e.dataset.arg===p));movePill();render()}
+function tween(id,to,fmt=v=>Math.round(v)){const e=$(id);if(!e)return;const from=e._v??to;e._v=to;const t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/700),v=from+(to-from)*(1-Math.pow(1-k,3));e.textContent=fmt(v);if(k<1)requestAnimationFrame(f)})(t0)}
+let hs=Array(60).fill(0);
+function draw(){const c=$('#cv');if(!c)return;const W=c.clientWidth*2;if(c.width!==W)c.width=W;const w=c.width,hh=c.height=180,g=c.getContext('2d');for(let i=0;i<60;i++)hs[i]+=(hd[i]-hs[i])*.12;const mx=Math.max(1,...hs)*1.2,p=hs.map((v,i)=>[i*w/59,hh-10-v/mx*(hh-26)]);g.clearRect(0,0,w,hh);const s=g.createLinearGradient(0,0,w,0);s.addColorStop(0,'#2563EB');s.addColorStop(1,'#22D3EE');g.beginPath();g.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i];g.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)}g.strokeStyle=s;g.lineWidth=4;g.shadowColor='#22D3EE';g.shadowBlur=14;g.stroke();g.shadowBlur=0;g.lineTo(w,hh);g.lineTo(0,hh);const f=g.createLinearGradient(0,0,0,hh);f.addColorStop(0,'rgba(34,211,238,.3)');f.addColorStop(1,'rgba(34,211,238,0)');g.fillStyle=f;g.fill();const l=p[p.length-1],pu=7+3*Math.sin(Date.now()/250);g.beginPath();g.arc(l[0]-4,l[1],pu,0,6.3);g.fillStyle='rgba(34,211,238,.35)';g.fill();g.beginPath();g.arc(l[0]-4,l[1],4,0,6.3);g.fillStyle='#fff';g.fill()}
+let lt=0;(function loop(t){if(page==='home'&&!document.hidden&&t-lt>33){lt=t;draw()}requestAnimationFrame(loop)})(0);
+function paint(){if(page!=='home')return;const o=$('#orb'),on=S.on;o?.classList.toggle('on',on);const st=$('#st');if(st){const nt=t(on?'Bağlantı açık':'Bağlantı kapalı');if(st.textContent!==nt){st.textContent=nt;st.style.animation='none';void st.offsetWidth;st.style.animation='in .7s var(--ease)'}st.className=on?'on-t':'';$('#st2').textContent=t(on?'Kapatmak için logoya bas':'Başlatmak için logoya bas')}
+const s=S.secs||0;$('#up').textContent=[s/3600|0,s/60%60|0,s%60].map(v=>String(v).padStart(2,'0')).join(':');tween('#ok',S.ok||0);tween('#bad',S.bad||0);tween('#dn',S.down||0,v=>v.toFixed(1));tween('#upl',S.up||0,v=>v.toFixed(1));$('#pg').textContent=S.ping==null?'—':Math.round(S.ping)+' ms';draw()}
+async function poll(){try{S=await call('state');if(S.auto_off)toast('Liberia internet erişimini bozdu, bağlantı otomatik kapatıldı.');hd.push(S.down||0);hd.shift();paint();if(page==='log'){const l=await call('log'),p=$('#lg');if(p){p.textContent=l.join('\n');p.scrollTop=p.scrollHeight}}}catch(e){}}
+const busy=m=>`<div class="card"><span class="spin"></span>${t(m)}<div class="sk" style="margin-top:14px"></div><div class="sk" style="margin-top:8px;width:65%"></div></div>`;
+const metric=(n,v,u,pct)=>`<div class="card"><div class="row"><span>${t(n)}</span><b>${v} ${u}</b></div><div class="bar"><i style="width:0" data-w="${Math.min(100,pct)}"></i></div></div>`;
+const ACT={
+nav:a=>go(a),toggle:async()=>{const o=$('#orb');S=await call('toggle');if(o){o.classList.remove('burst');void o.offsetWidth;o.classList.add('burst')}paint()},discord:async()=>{const r=await call('discord');if(r)toast(r);S=await call('state');paint()},
+full:()=>NATIVE?call('win','full'):(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()),wclose:()=>call('win','close'),wmin:()=>call('win','min'),
+sw:async(a,e)=>{B.cfg[a]=!B.cfg[a];e.classList.toggle('on',B.cfg[a]);call('switch',a,B.cfg[a])},
+dns:async(a)=>{B.cfg.dns=+a;await call('dns',+a);render()},
+lang:async a=>{LANG=a;B.cfg.lang=a;await call('lang',a);document.documentElement.dir=(a=='ar'||a=='ur')?'rtl':'ltr';buildNav();render()},
+scan:async()=>{const o=$('#out');o.innerHTML=busy('Taranıyor, yarım dakika sürebilir...');const r=await call('scan');o.innerHTML=`<div class="card" style="white-space:pre-line">${t(r)}</div>`;o.firstChild.style.animation='in .6s var(--ease)'},
+health:async()=>{const o=$('#out');o.innerHTML=busy('Test ediliyor...');const r=await call('health');o.innerHTML=metric('Gecikme',r.avg,'ms',r.avg/2)+metric('Titreşim',r.jitter,'ms',r.jitter*3)+metric('Paket kaybı',r.loss,'%',r.loss*5)+metric('DNS çözümleme',r.dns,'ms',r.dns/5)+`<div class="card row"><span>${t('Kararlılık')}</span><span class="pill">${t(r.verdict)}</span></div>`;requestAnimationFrame(()=>setTimeout(()=>o.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'),50))},
+savep:async()=>{const ok=await call('save_profile',$('#pname').value);if(ok){toast('Profil kaydedildi.');render()}},delp:async a=>{await call('del_profile',a);render()},applym:async a=>{await call('apply_mine',a);toast('Profil uygulandı.')},netp:async a=>{if(await call('net_profile',a))render()},
+link:async a=>call('open_url',a),rel:()=>call('open_release'),relx:(a,e)=>e.closest('.upd').remove(),copy:async a=>{await navigator.clipboard.writeText(a);toast('Kopyalandı.')},ttoggle:async()=>{await call('toggle');window.up&&window.up()},topen:()=>call('tray_open'),tquit:()=>call('quit'),
+rec:async()=>{const r=await call('rec');toast(r?'Profil uygulandı.':"Önce Akıllı tara'ya bas.")},
+test:async()=>{const o=$('#out');o.innerHTML=busy('Test ediliyor, bekle...');const r=await call('test');o.innerHTML=r.split('\n').map((l,i)=>`<div class="card" style="animation:in .6s var(--ease) both;animation-delay:${i*90}ms">${t(l)}</div>`).join('')},
+report:async()=>{await call('report');toast('Rapor klasörü açıldı.')},launch:async a=>{const r=await call('launch',a);if(r)toast(r)},
+prof:async a=>{await call('profile',a);toast('Profil uygulandı.')},
+expp:async()=>dl('liberia_profil.json',await call('export')),exps:async()=>dl('liberia_ayarlar.json',await call('export')),
+impp:()=>{fileMode='p';$('#pf').click()},imps:()=>{fileMode='s';$('#pf').click()},
+okp:async()=>{await call('apply',pending);$('#ov').classList.remove('show');toast('Profil uygulandı.')},nop:()=>$('#ov').classList.remove('show')};
+function dl(n,o){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download=n;a.click()}
+$('#pf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text()),p=await call('check',o);if(!Object.keys(p).length)return toast('Dosya okunamadı.');if(fileMode==='s'){await call('apply',p);return toast('Ayarlar alındı.')}pending=p;$('#pv').textContent=Object.entries(p).map(([k,v])=>k+': '+v).join('\n');$('#ov').classList.add('show')}catch(_){toast('Dosya okunamadı.')}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a)ACT[a.dataset.act]?.(a.dataset.arg,a)});
+document.addEventListener('keydown',e=>{if(e.key==='F11'){e.preventDefault();ACT.full()}});
+addEventListener('resize',draw);
+addEventListener('mousemove',e=>{const c=e.target.closest?.('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}const d=document.documentElement.style;d.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(3));d.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(3))});
+document.addEventListener('mousedown',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height)/4;s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.append(s);setTimeout(()=>s.remove(),700)});
+async function trayBoot(){B=await call('boot');TABLE=B.table;LANG=B.cfg.lang;page='tray';document.body.className='tm';document.body.innerHTML=`<div class="tray"><div class="th"><img src="%%LOGO%%"><div><b>LIBERIADPI</b><small id="ts"></small></div></div><button class="btn" id="tt" data-act="ttoggle"></button><button class="btn ghost" data-act="topen">${t('Aç')}</button><button class="btn ghost" data-act="discord">${t("Discord'u aç")}</button><button class="btn quit" data-act="tquit">${t('Çıkış')}</button></div>`;window.up=async()=>{S=await call('state');$('#tt').textContent=t(S.on?'Bağlantıyı kes':'Bağlan');$('#tt').className='btn '+(S.on?'teal':'');$('#ts').textContent=t(S.on?'Bağlantı açık':'Bağlantı kapalı');$('#ts').style.color=S.on?'#22D3EE':'#8A96AB'};up();setInterval(up,1500);addEventListener('blur',()=>call('tray_hide'))}
+
+
+if(typeof PAGES.settings==='function'){const _ps=PAGES.settings;PAGES.settings=()=>{const cur=B.cfg.bg||'basic',pal=B.cfg.palette||'aurora';
+const swatch=k=>({aurora:'linear-gradient(135deg,#2563EB,#22D3EE)',mor:'linear-gradient(135deg,#7C3AED,#D946EF)',orman:'linear-gradient(135deg,#16A34A,#4ADE80)',gunbatimi:'linear-gradient(135deg,#EA580C,#FB923C)',mono:'linear-gradient(135deg,#64748B,#94A3B8)'}[k]);
+return _ps()+`<div class="card"><div class="row"><span>${x('Arka plan')}</span></div><p class="sub" style="margin:6px 0 12px">${x('Arayüzün arka planı. Basic hafiftir ve varsayılandır.')}</p><div class="btns">${[['basic','Basic'],['fluid','Akıcı'],['flat','Düz']].map(([k,n])=>`<button class="btn ${cur===k?'':'ghost'}" data-act="bg" data-arg="${k}">${x(n)}</button>`).join('')}</div></div>
+<div class="card"><div class="row"><span>${x('Renk paleti')}</span></div><p class="sub" style="margin:6px 0 12px">${x('Arayüzün renk teması.')}</p><div class="btns" style="flex-wrap:wrap">${[['aurora','Aurora'],['mor','Mor Gece'],['orman','Yeşil Orman'],['gunbatimi','Gün Batımı'],['mono','Mono']].map(([k,n])=>`<button class="btn ${pal===k?'':'ghost'}" data-act="pal" data-arg="${k}" style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:50%;background:${swatch(k)};display:inline-block"></span>${x(n)}</button>`).join('')}</div></div>
+<div class="card"><div class="row"><span>${x('Veri klasörü')}</span></div><div class="btns" style="margin-top:12px">
+<button class="btn ghost" data-act="openf" data-arg="data">${x('Veri klasörünü aç')}</button>
+<button class="btn ghost" data-act="clearlog">${x('Hata kaydını temizle')}</button>
+<button class="btn ghost" data-act="clearcache">${x('Önbelleği temizle')}</button>
+</div></div>`}}
+Object.assign(ACT,{
+ bg:async m=>{B.cfg.bg=await call('bg',m);document.body.classList.remove('bg-basic','bg-fluid','bg-flat');document.body.classList.add('bg-'+B.cfg.bg);render()},
+ pal:async m=>{B.cfg.palette=await call('palette',m);document.body.classList.remove('pal-mor','pal-orman','pal-gunbatimi','pal-mono');if(m!=='aurora')document.body.classList.add('pal-'+m);render()},
+ openf:a=>call('open_folder',a),
+ clearlog:async()=>{await call('clear_log');toast(t('Hata kaydı temizlendi.'))},
+ clearcache:async()=>{await call('clear_cache');toast(t('Önbellek temizleniyor, uygulamayı kapatıp tekrar aç.'))}
+});
+async function checkUpd(){const u=await call('update');if(!u.new)return;const e=document.createElement('div');e.className='upd';e.innerHTML=`<div><b>${t('Yeni sürüm var')}: v${u.tag}</b><small>GitHub</small></div><button class="btn" data-act="rel">${t('İndir')}</button><span class="x" data-act="relx">✕</span>`;document.body.append(e)}
+(async()=>{if(TRAYMODE)return trayBoot();setTimeout(()=>checkUpd().catch(()=>{}),6000);B=await call('boot');TABLE=B.table;LANG=B.cfg.lang;document.documentElement.dir=(LANG=='ar'||LANG=='ur')?'rtl':'ltr';document.body.classList.add('bg-'+(B.cfg.bg||'basic'));if((B.cfg.palette||'aurora')!=='aurora')document.body.classList.add('pal-'+B.cfg.palette);S=await call('state');tr(document.body);buildNav();go('home');setInterval(poll,1000)})();
+</script></body></html>
